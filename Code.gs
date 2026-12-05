@@ -123,7 +123,7 @@ function setupGuests() {
   g.setFrozenRows(1);
   g.getRange('B:B').setNumberFormat('@');
   g.getRange('I1:I2').setValues([['Site address'], ['Message ({name}, {link})']]).setFontWeight('bold');
-  g.getRange('J1').setValue('https://tatsdev.github.io/deborah-and-praise/');
+  g.getRange('J1').setValue('https://deborah-and-praise.pages.dev/');
   g.getRange('J2').setValue('Dear {name},\n\nTogether with their families, Deborah and Praise joyfully invite you to celebrate their wedding on Saturday 3 April 2027 at Elephant Hills, Victoria Falls.\n\nOpen your personal invitation and RSVP here:\n{link}\n\nWith love,\nDeborah & Praise');
 
   const slug = 'REGEXREPLACE(REGEXREPLACE(LOWER(TRIM(A2:A)),"&","and"),"[^a-z0-9]+","-")';
