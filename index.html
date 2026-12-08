@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Deborah &amp; Praise</title>
 <meta name="description" content="Deborah and Praise invite you to celebrate their wedding on Saturday 3 April 2027 at Elephant Hills, Victoria Falls.">
 <meta name="robots" content="noindex,nofollow">
@@ -25,10 +26,10 @@
    COLOUR ivory paper ground, warm ink, gold leaf as the one accent; night = espresso paper with the same gold
    TYPE Cormorant Garamond for everything set, Pinyon Script for "and" and signatures
    LAYOUT laptop: bouquet+monogram left, card text right; phone: monogram band, then names, date strip, countdown */
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --bg:light-dark(#f7f1e6,#17130e);--paper:light-dark(#fcf8f0,#201a13);--ink:light-dark(#2a241c,#f1e8d8);--soft:light-dark(#6e6253,#bfb29c);
 --gold:light-dark(#a87a2c,#d9b56a);--gold2:light-dark(#d8b46a,#f0d595);--gold3:light-dark(#7d5718,#a98236);--line:light-dark(#e3d5ba,#3a3024);--petal:light-dark(#fffdf8,#efe6d6);--petal2:light-dark(#eadfcd,#c9bba3)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 "Cormorant Garamond",Garamond,Georgia,serif;overflow-x:clip}
