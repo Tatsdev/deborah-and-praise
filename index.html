@@ -318,7 +318,7 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
     <div class="cap">Gifts</div>
     <p class="script" style="margin:6px 0">Your presence is our present</p>
     <p style="color:var(--soft)">If you would still like to bless us, a contribution to our first home or honeymoon would mean the world. Message us for the details.</p>
-    <a class="btn ghost" href="https://wa.me/263771081366?text=Hi%2C%20I%27d%20love%20to%20contribute%20to%20Deborah%20%26%20Praise%27s%20gift%20fund.">Ask on WhatsApp</a>
+    <a class="btn ghost" id="giftWa" href="https://wa.me/263771081366?text=Hi%20Deborah%20%26%20Praise%2C">Ask on WhatsApp</a>
   </div>
   <div>
     <div class="cap">Questions &amp; answers</div>
@@ -358,6 +358,7 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 const h=decodeURIComponent(location.hash.slice(1));
 const guest=/^for-/.test(h)?h.slice(4).split('-').filter(Boolean).map(w=>/^(and|of|the)$/.test(w)?w:w[0].toUpperCase()+w.slice(1)).join(' '):'';
 if(guest){$('envName').textContent=guest;$('dear').textContent='Dear '+guest+',';$('r-name').value=guest}
+if(guest)$('giftWa').href='https://wa.me/263771081366?text='+encodeURIComponent('Hi Deborah & Praise, this is '+guest);
 
 /* gold leaf torn edge */
 {let d='M560 0 L120 0 ',pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([120+t*440+(rnd()-.5)*8,t*260+(rnd()-.5)*10])}
