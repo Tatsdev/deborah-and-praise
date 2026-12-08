@@ -461,9 +461,10 @@ $('wa').addEventListener('click',()=>setTimeout(()=>saveDone('wa'),400));
 const SHEET_URL='https://script.google.com/macros/s/AKfycbwq6VDYfY62Xv7Bclk5jpaK1hxoPOl0g-SfaQ8kWS2xlbPYE-Hvq_ssFqWNTWNhpF_QRw/exec';
 $('sendR').onclick=async()=>{const b=$('sendR'),yes=att()==='yes';b.disabled=true;b.textContent='Sending…';$('err').textContent='';
 const body=new URLSearchParams({name:val('r-name'),phone:val('r-phone'),attending:att(),ceremony:yes&&$('r-cer').checked?'1':'0',reception:yes&&$('r-rec').checked?'1':'0',guests:yes?$('r-count').value:'0',diet:yes?val('r-diet'):'',song:yes?val('r-song'):'',note:val('r-note'),website:$('r-web').value});
-try{const r=await fetch(SHEET_URL,{method:'POST',body});const j=await r.json();if(!j.ok)throw new Error(j.error);saveDone('sheet')}
+const post=async()=>(await fetch(SHEET_URL,{method:'POST',body})).json();const slow=setTimeout(()=>{b.textContent='Still sending…'},6000);
+try{let j=await post();if(!j.ok&&j.busy){await new Promise(r=>setTimeout(r,2000+Math.random()*4000));j=await post()}if(!j.ok)throw new Error(j.error);saveDone('sheet')}
 catch(e){$('err').textContent='We couldn’t save your reply just now. Please try again, or send it on WhatsApp instead.'}
-finally{b.disabled=false;b.textContent='Send my reply'}};
+finally{clearTimeout(slow);b.disabled=false;b.textContent='Send my reply'}};
 $('edit').onclick=()=>{$('rform').hidden=false;$('dots').hidden=false;$('saved').hidden=true;show(0)};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.name)showDone(r)}catch(e){}
 show(0);

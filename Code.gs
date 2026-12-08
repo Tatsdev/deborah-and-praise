@@ -44,58 +44,56 @@ function doGet() {
 
 /** Receives each RSVP from the website. */
 function doPost(e) {
+  const p = (e && e.parameter) || {};
+  if (p.website) return json_({ ok: true });         // honeypot: bots fill hidden fields, people don't
+
+  // Everything that doesn't touch the sheet happens before queueing, so each reply holds the queue briefly
+  const raw = String(p.name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+  if (raw.length < 2) return json_({ ok: false, error: 'Please enter your name.' });
+  const name = text_(raw, 120);
+  const yes = p.attending === 'yes';
+  const row = [
+    new Date(),
+    name,
+    text_(p.phone, 30),
+    yes ? 'Yes' : 'No',
+    yes && p.ceremony === '1' ? 'Yes' : 'No',
+    yes && p.reception === '1' ? 'Yes' : 'No',
+    yes ? Math.min(Math.max(parseInt(p.guests, 10) || 1, 1), 10) : 0,
+    yes ? text_(p.diet, 300) : '',
+    yes ? text_(p.song, 200) : '',
+    text_(p.note, 1000)
+  ];
+
   const lock = LockService.getScriptLock();
+  if (!lock.tryLock(25000)) return json_({ ok: false, busy: true, error: 'Server busy, please try again.' });
+  let found = -1;
   try {
-    lock.waitLock(15000);                              // two guests replying at once won't clash
-    const p = (e && e.parameter) || {};
-    if (p.website) return json_({ ok: true });         // honeypot: bots fill hidden fields, people don't
-
-    const raw = String(p.name || '').trim().slice(0, 120);
-    if (raw.length < 2) return json_({ ok: false, error: 'Please enter your name.' });
-    const name = text_(raw, 120);
-
-    const yes = p.attending === 'yes';
-    const row = [
-      new Date(),
-      name,
-      text_(p.phone, 30),
-      yes ? 'Yes' : 'No',
-      yes && p.ceremony === '1' ? 'Yes' : 'No',
-      yes && p.reception === '1' ? 'Yes' : 'No',
-      yes ? Math.min(Math.max(parseInt(p.guests, 10) || 1, 1), 10) : 0,
-      yes ? text_(p.diet, 300) : '',
-      yes ? text_(p.song, 200) : '',
-      text_(p.note, 1000)
-    ];
-
     const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
-    const last = sh.getLastRow();
-    const key = raw.toLowerCase().replace(/\s+/g, ' ');
-    let found = -1, updates = 0;
-    if (last > 1) {
-      const names = sh.getRange(2, 2, last - 1, 1).getValues();
-      for (let i = 0; i < names.length; i++) {
-        if (String(names[i][0]).replace(/^'/, '').toLowerCase().replace(/\s+/g, ' ') === key) { found = i + 2; break; }
-      }
-    }
-    if (found > 0) {                                    // same guest changed their reply: overwrite, don't duplicate
-      updates = (Number(sh.getRange(found, 11).getValue()) || 0) + 1;
+    // Same guest replying again? Find their row by name (fast search, ignores upper/lower case)
+    const hit = sh.getRange('B2:B').createTextFinder(raw).matchEntireCell(true).matchCase(false).findNext();
+    if (hit) {
+      found = hit.getRow();
+      const updates = (Number(sh.getRange(found, 11).getValue()) || 0) + 1;
       sh.getRange(found, 1, 1, HEAD.length).setValues([row.concat(updates)]);
     } else {
       sh.appendRow(row.concat(0));
     }
-
-    if (NOTIFY_EMAIL) {
-      MailApp.sendEmail(NOTIFY_EMAIL,
-        `RSVP: ${raw} ${yes ? 'accepts' : 'declines'}${found > 0 ? ' (updated)' : ''}`,
-        HEAD.slice(1, 10).map((h, i) => `${h}: ${String(row[i + 1]).replace(/^'/, '')}`).join('\n'));
-    }
-    return json_({ ok: true, updated: found > 0 });
+    SpreadsheetApp.flush();                            // make sure the write lands before the next reply starts
   } catch (err) {
-    return json_({ ok: false, error: 'Server busy, please try again.' });
+    return json_({ ok: false, busy: true, error: 'Server busy, please try again.' });
   } finally {
     lock.releaseLock();
   }
+
+  // The alert email is sent after leaving the queue, so it never slows other guests down
+  if (NOTIFY_EMAIL) try {
+    MailApp.sendEmail(NOTIFY_EMAIL,
+      `RSVP: ${raw} ${yes ? 'accepts' : 'declines'}${found > 0 ? ' (updated)' : ''}`,
+      HEAD.slice(1, 10).map((h, i) => `${h}: ${String(row[i + 1]).replace(/^'/, '')}`).join('\n'));
+  } catch (mailErr) { /* daily email quota reached: the reply is already saved */ }
+
+  return json_({ ok: true, updated: found > 0 });
 }
 
 /** Trims, limits length, and forces plain text so "=..." or "0771..." is never turned into a formula or number. */
@@ -151,3 +149,16 @@ function setupGuests() {
 
 /** Message for guests who haven't replied yet: change J2 to this, then resend only to "Not yet" rows. */
 const REMINDER = 'Dear {name}, a gentle reminder to RSVP for Deborah & Praise\'s wedding on 3 April 2027. Your personal invitation: {link}';
+
+/** After a burst test: run this from the editor to remove every RSVP row whose name starts with "ZZ Test". */
+function deleteTestRows() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const names = sh.getRange(2, 2, last - 1, 1).getValues();
+  let removed = 0;
+  for (let i = names.length - 1; i >= 0; i--) {
+    if (/^ZZ Test /.test(String(names[i][0]))) { sh.deleteRow(i + 2); removed++; }
+  }
+  Logger.log('Removed ' + removed + ' test rows');
+}
