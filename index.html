@@ -262,7 +262,7 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
     <div class="tile"><h3>Gifts</h3><p>Presents are most welcome.</p></div>
     <div class="tile"><h3>Please note</h3><p>Regrettably, no children allowed. Entry is strictly by invitation only.</p></div>
   </div>
-  <div class="ctas" style="justify-content:flex-start;margin-top:26px"><a class="btn ghost" id="askWa" href="https://wa.me/263771081366?text=Hi%20Deborah%20%26%20Praise%2C">Ask us on WhatsApp</a></div>
+  <div class="ctas" style="justify-content:flex-start;margin-top:26px"><a class="btn" href="#rsvp" data-go="rsvp">RSVP now</a><a class="btn ghost" id="askWa" href="https://wa.me/263771081366?text=Hi%20Deborah%20%26%20Praise%2C">Ask us on WhatsApp</a></div>
 </div></section>
 
 <section class="band rsvp" id="rsvp"><div class="rbox">
@@ -432,14 +432,15 @@ document.body.style.overflow='hidden';
 let opened=false;
 let cueGo=null;
 const cueSync=()=>{
-  const H=innerHeight,d=$('details').getBoundingClientRect(),k=$('know').getBoundingClientRect();
-  const done=k.bottom<=H-20,show=opened&&!done;
+  const H=innerHeight,d=$('details').getBoundingClientRect(),k=$('know').getBoundingClientRect(),r=$('rsvp').getBoundingClientRect();
+  const done=r.top<=H*.55,show=opened&&!done;
   $('cue').classList.toggle('on',show);$('fade').classList.toggle('on',show);
   if(!show)return;
   let top='Up next',txt,go;
   if(d.top>H*.55){txt='Times, venue & directions';go=()=>$('details').scrollIntoView({behavior:reduce?'auto':'smooth'})}
   else if(k.top>H*.55){txt='Dress code, gifts & more';go=()=>$('know').scrollIntoView({behavior:reduce?'auto':'smooth'})}
-  else{top='Keep scrolling';txt='One more thing to know';go=()=>scrollBy({top:Math.min(k.bottom-H+40,H*.8),behavior:reduce?'auto':'smooth'})}
+  else if(k.bottom>H-20){top='Keep scrolling';txt='One more thing to know';go=()=>scrollBy({top:Math.min(k.bottom-H+40,H*.8),behavior:reduce?'auto':'smooth'})}
+  else{txt='Your RSVP';go=()=>$('rsvp').scrollIntoView({behavior:reduce?'auto':'smooth'})}
   $('cueTop').textContent=top;$('cueTxt').textContent=txt;cueGo=go;
   $('cue').setAttribute('aria-label',top+': '+txt);
 };
