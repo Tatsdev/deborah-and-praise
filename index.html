@@ -432,15 +432,14 @@ document.body.style.overflow='hidden';
 let opened=false;
 let cueGo=null;
 const cueSync=()=>{
-  const H=innerHeight,d=$('details').getBoundingClientRect(),k=$('know').getBoundingClientRect(),r=$('rsvp').getBoundingClientRect();
-  const done=r.top<=H*.55,show=opened&&!done;
+  const H=innerHeight,d=$('details').getBoundingClientRect(),k=$('know').getBoundingClientRect();
+  const done=k.bottom<=H-20,show=opened&&!done;
   $('cue').classList.toggle('on',show);$('fade').classList.toggle('on',show);
   if(!show)return;
   let top='Up next',txt,go;
   if(d.top>H*.55){txt='Times, venue & directions';go=()=>$('details').scrollIntoView({behavior:reduce?'auto':'smooth'})}
   else if(k.top>H*.55){txt='Dress code, gifts & more';go=()=>$('know').scrollIntoView({behavior:reduce?'auto':'smooth'})}
-  else if(k.bottom>H-20){top='Keep scrolling';txt='One more thing to know';go=()=>scrollBy({top:Math.min(k.bottom-H+40,H*.8),behavior:reduce?'auto':'smooth'})}
-  else{txt='Your RSVP';go=()=>$('rsvp').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+  else{top='Keep scrolling';txt='One more thing to know';go=()=>scrollBy({top:Math.min(k.bottom-H+40,H*.8),behavior:reduce?'auto':'smooth'})}
   $('cueTop').textContent=top;$('cueTxt').textContent=txt;cueGo=go;
   $('cue').setAttribute('aria-label',top+': '+txt);
 };
