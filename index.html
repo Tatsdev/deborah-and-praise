@@ -178,6 +178,10 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
 #music[aria-pressed=true]{background:var(--gold);color:var(--paper)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:2px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
 #toast.on{opacity:1}
+#cue{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:0;min-height:48px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);padding:9px 18px 5px;border-radius:999px;box-shadow:0 8px 20px -12px rgba(60,40,10,.55);color:var(--gold3);font:600 13px/1 "Cormorant Garamond",serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
+#cue.on{opacity:1;pointer-events:auto}
+#cue svg{width:20px;height:20px;margin-top:2px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(max-width:900px){.hero .wrap,.sgrid,.two{grid-template-columns:minmax(0,1fr)}.art{min-height:330px;order:-1}.monogram{font-size:clamp(120px,30vw,180px);left:auto;right:6%}.leaf{width:80vw}.tgrid,.story{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .mono{display:none}nav .links{justify-content:flex-start}.datestrip>div{padding:8px 6px;font-size:15px}.datestrip>div:last-child{font-size:13px!important;letter-spacing:.02em!important}#music{bottom:12px;right:12px;width:46px;height:46px}.datestrip .mid{padding:4px 12px}.mid b{font-size:44px}.choice{grid-template-columns:1fr}.event{grid-template-columns:minmax(0,1fr)}.event time{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -301,6 +305,7 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
   <small>With love, and see you at the Falls.</small>
 </footer>
 
+<button id="cue" type="button" aria-label="Scroll down for the details of the day"><span>Details below</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <button id="music" type="button" aria-pressed="false" aria-label="Play soft music">♪</button>
 <div id="toast" role="status"></div>
 
@@ -419,7 +424,11 @@ $('music').onclick=()=>music(!on);
 /* envelope */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.body.style.overflow='hidden';
-$('seal').onclick=()=>{$('env').classList.add('open');music(true);setTimeout(()=>{$('env').classList.add('gone');document.body.style.overflow=''},reduce?0:2100)};
+let opened=false;
+const cueSync=()=>$('cue').classList.toggle('on',opened&&scrollY<120);
+addEventListener('scroll',cueSync,{passive:true});
+$('cue').onclick=()=>$('details').scrollIntoView({behavior:reduce?'auto':'smooth'});
+$('seal').onclick=()=>{$('env').classList.add('open');music(true);setTimeout(()=>{$('env').classList.add('gone');document.body.style.overflow='';opened=true;setTimeout(cueSync,reduce?0:900)},reduce?0:2100)};
 $('seal').focus();
 }
 </script>
