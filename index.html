@@ -130,13 +130,24 @@ nav .links a:hover,nav .links a.on{color:var(--gold3);border-bottom-color:var(--
 .tile{background:var(--paper);border:1px solid var(--line);padding:26px;border-radius:2px}
 .tile h3{margin:0 0 6px;font-weight:500;font-size:24px}
 .tile p{margin:0 0 12px;color:var(--soft)}
-.tile.dress{grid-column:1/-1}
-.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 4px;padding:0;list-style:none}
-.palette li{background:#fffdf8;border:1px solid var(--line);padding:8px 8px 6px;text-align:center}
-.palette i{display:block;aspect-ratio:4/3;border-radius:2px}
-.palette span{display:block;font-family:"Pinyon Script",cursive;font-size:26px;line-height:1.5;color:#2a241c}
-.song{margin:10px 0 0;font-size:17px;color:var(--soft)}
-@media(max-width:600px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile.dress{grid-column:1/-1;position:relative;overflow:hidden;text-align:center;padding:clamp(26px,4vw,44px) clamp(18px,3vw,40px) clamp(30px,4vw,46px);background:radial-gradient(ellipse at 50% 0%,#fffdf8,var(--paper) 70%)}
+.tile.dress h3{position:relative;z-index:1}
+.dc-lead{position:relative;z-index:1;margin:0 0 6px!important}
+.dc-lead .script{display:block;font-size:clamp(40px,6vw,54px);line-height:1.1;margin:2px 0 6px}
+.dc-lead small{display:block;font:600 12px/1.4 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.dc-decor{position:absolute;pointer-events:none;z-index:0;opacity:.9}
+.dc-decor.tl{top:-6px;left:-10px;width:clamp(90px,14vw,150px)}
+.dc-decor.br{bottom:-8px;right:-8px;width:clamp(90px,14vw,150px);transform:rotate(180deg)}
+.palette{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,30px);margin:22px 0 0;padding:6px;list-style:none}
+.sw{position:relative;background:#fffdf8;padding:10px 10px 14px;box-shadow:0 1px 2px rgba(60,40,10,.08),0 14px 26px -16px rgba(60,40,10,.45);transform:rotate(var(--r));transition:transform .35s ease}
+.sw:hover{transform:rotate(0) translateY(-4px)}
+.sw .paint{display:block;width:100%;height:auto}
+.sw .sprig{display:block;width:44px;height:14px;margin:8px auto 0;color:var(--nc)}
+.sw .nm{display:block;font-family:"Pinyon Script",cursive;font-size:clamp(26px,3vw,32px);line-height:1.25;color:var(--nc)}
+.sw .nm.caps{font-family:"Cormorant Garamond",serif;font-size:clamp(17px,2vw,21px);font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.9}
+.sw small{display:block;font:600 10.5px/1.5 "Cormorant Garamond",serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6f60}
+.sw .hex{display:block;margin:7px auto 0;padding-top:6px;width:56%;border-top:1px solid var(--line);font:500 11px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;color:#9a8f80}
+@media(max-width:600px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}.sw small{font-size:9.5px;letter-spacing:.08em}.dc-lead small{letter-spacing:.12em}}
 /* rsvp */
 .rsvp{background:linear-gradient(var(--paper),var(--bg))}
 .rbox{max-width:640px;margin:0 auto;text-align:center}
@@ -275,12 +286,39 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
   <div class="cap">Good to know</div>
   <h2>Before you come</h2>
   <div class="tgrid">
-    <div class="tile dress"><h3>Dress code</h3><p>Garden formal. Please dress in one of these colours:</p>
+    <div class="tile dress">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="sprigIcon" viewBox="0 0 60 18"><path d="M4 13 Q30 3 56 9" fill="none" stroke="currentColor" stroke-width="1"/><g fill="currentColor" opacity=".85"><ellipse cx="16" cy="8.6" rx="4.2" ry="1.6" transform="rotate(-35 16 8.6)"/><ellipse cx="19" cy="12.4" rx="4.2" ry="1.6" transform="rotate(30 19 12.4)"/><ellipse cx="29" cy="5.6" rx="4.2" ry="1.6" transform="rotate(-30 29 5.6)"/><ellipse cx="32" cy="9.6" rx="4.2" ry="1.6" transform="rotate(35 32 9.6)"/><ellipse cx="42" cy="4.8" rx="3.8" ry="1.5" transform="rotate(-25 42 4.8)"/><ellipse cx="45" cy="8.4" rx="3.8" ry="1.5" transform="rotate(30 45 8.4)"/><circle cx="56" cy="9" r="1.3"/></g></symbol>
+        <filter id="paint1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.01 0.22" numOctaves="2" seed="10" result="st"/><feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.6" result="sh"/><feComposite in="sh" in2="d" operator="in" result="shd"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="6" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.4 0.16" result="gl"/><feComposite in="gl" in2="d" operator="in" result="gld"/><feMerge><feMergeNode in="d"/><feMergeNode in="shd"/><feMergeNode in="gld"/></feMerge></filter>
+        <filter id="paint2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.01 0.22" numOctaves="2" seed="18" result="st"/><feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.6" result="sh"/><feComposite in="sh" in2="d" operator="in" result="shd"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="14" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.4 0.16" result="gl"/><feComposite in="gl" in2="d" operator="in" result="gld"/><feMerge><feMergeNode in="d"/><feMergeNode in="shd"/><feMergeNode in="gld"/></feMerge></filter>
+        <filter id="paint3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.01 0.22" numOctaves="2" seed="26" result="st"/><feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.6" result="sh"/><feComposite in="sh" in2="d" operator="in" result="shd"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="22" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.4 0.16" result="gl"/><feComposite in="gl" in2="d" operator="in" result="gld"/><feMerge><feMergeNode in="d"/><feMergeNode in="shd"/><feMergeNode in="gld"/></feMerge></filter>
+        <filter id="paint4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.01 0.22" numOctaves="2" seed="34" result="st"/><feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.6" result="sh"/><feComposite in="sh" in2="d" operator="in" result="shd"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="30" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.4 0.16" result="gl"/><feComposite in="gl" in2="d" operator="in" result="gld"/><feMerge><feMergeNode in="d"/><feMergeNode in="shd"/><feMergeNode in="gld"/></feMerge></filter>
+      </defs></svg>
+      <svg class="dc-decor tl" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="#9aaa94" stroke-width="1.1"><path d="M8 4 C40 30 62 64 76 120"/><path d="M30 22 C20 40 22 58 34 70"/></g><g fill="#a9b8a3" opacity=".85"><ellipse cx="22" cy="16" rx="9" ry="7" transform="rotate(-20 22 16)"/><ellipse cx="40" cy="34" rx="10" ry="7.5" transform="rotate(25 40 34)"/><ellipse cx="50" cy="56" rx="10" ry="7.5" transform="rotate(-15 50 56)"/><ellipse cx="64" cy="80" rx="9.5" ry="7" transform="rotate(30 64 80)"/><ellipse cx="70" cy="104" rx="8.5" ry="6.5" transform="rotate(-10 70 104)"/><ellipse cx="26" cy="48" rx="7" ry="5.5" transform="rotate(10 26 48)"/></g><g fill="#fffdf8" stroke="#d9cdb6" stroke-width=".6"><circle cx="96" cy="20" r="2.6"/><circle cx="104" cy="30" r="2.2"/><circle cx="90" cy="34" r="2"/><circle cx="112" cy="16" r="2.3"/><circle cx="118" cy="40" r="2"/></g><g fill="none" stroke="#c9b48a" stroke-width=".5"><path d="M96 20 L104 50 L104 30 M90 34 L104 50 L112 16 M118 40 L104 50"/></g></svg>
+      <svg class="dc-decor br" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="#9aaa94" stroke-width="1.1"><path d="M8 4 C40 30 62 64 76 120"/><path d="M30 22 C20 40 22 58 34 70"/></g><g fill="#a9b8a3" opacity=".85"><ellipse cx="22" cy="16" rx="9" ry="7" transform="rotate(-20 22 16)"/><ellipse cx="40" cy="34" rx="10" ry="7.5" transform="rotate(25 40 34)"/><ellipse cx="50" cy="56" rx="10" ry="7.5" transform="rotate(-15 50 56)"/><ellipse cx="64" cy="80" rx="9.5" ry="7" transform="rotate(30 64 80)"/><ellipse cx="70" cy="104" rx="8.5" ry="6.5" transform="rotate(-10 70 104)"/><ellipse cx="26" cy="48" rx="7" ry="5.5" transform="rotate(10 26 48)"/></g><g fill="#fffdf8" stroke="#d9cdb6" stroke-width=".6"><circle cx="96" cy="20" r="2.6"/><circle cx="104" cy="30" r="2.2"/><circle cx="90" cy="34" r="2"/><circle cx="112" cy="16" r="2.3"/><circle cx="118" cy="40" r="2"/></g><g fill="none" stroke="#c9b48a" stroke-width=".5"><path d="M96 20 L104 50 L104 30 M90 34 L104 50 L112 16 M118 40 L104 50"/></g></svg>
+      <h3>Dress code</h3>
+      <p class="dc-lead"><span class="script">Garden formal</span><small>Please dress in one of these colours</small></p>
       <ul class="palette" aria-label="Dress code colours">
-        <li><i style="background:#8FA8BC"></i><span>Dusty Blue</span></li>
-        <li><i style="background:#6B1F2E"></i><span>Burgundy</span></li>
-        <li><i style="background:#A8B5A0"></i><span>Sage Green</span></li>
-        <li><i style="background:#6B7250"></i><span>Olive</span></li>
+        <li class="sw" style="--nc:#4d677b;--r:-1.6deg">
+          <svg class="paint" viewBox="0 0 200 150" aria-hidden="true"><rect x="12" y="10" width="176" height="128" fill="#8FA8BC" filter="url(#paint1)"/></svg>
+          <svg class="sprig" viewBox="0 0 60 18" aria-hidden="true"><use href="#sprigIcon"/></svg>
+          <span class="nm caps">Dusty Blue</span><small>Soft · Romantic · Timeless</small><span class="hex">#8FA8BC</span>
+        </li>
+        <li class="sw" style="--nc:#6B1F2E;--r:1.2deg">
+          <svg class="paint" viewBox="0 0 200 150" aria-hidden="true"><rect x="12" y="10" width="176" height="128" fill="#6B1F2E" filter="url(#paint2)"/></svg>
+          <svg class="sprig" viewBox="0 0 60 18" aria-hidden="true"><use href="#sprigIcon"/></svg>
+          <span class="nm">Burgundy</span><small>Rich · Classic · Elegant</small><span class="hex">#6B1F2E</span>
+        </li>
+        <li class="sw" style="--nc:#56664f;--r:1deg">
+          <svg class="paint" viewBox="0 0 200 150" aria-hidden="true"><rect x="12" y="10" width="176" height="128" fill="#A8B5A0" filter="url(#paint3)"/></svg>
+          <svg class="sprig" viewBox="0 0 60 18" aria-hidden="true"><use href="#sprigIcon"/></svg>
+          <span class="nm">Sage Green</span><small>Calm · Natural · Soft</small><span class="hex">#A8B5A0</span>
+        </li>
+        <li class="sw" style="--nc:#4f5538;--r:-1.3deg">
+          <svg class="paint" viewBox="0 0 200 150" aria-hidden="true"><rect x="12" y="10" width="176" height="128" fill="#6B7250" filter="url(#paint4)"/></svg>
+          <svg class="sprig" viewBox="0 0 60 18" aria-hidden="true"><use href="#sprigIcon"/></svg>
+          <span class="nm">Olive</span><small>Earthy · Organic · Refined</small><span class="hex">#6B7250</span>
+        </li>
       </ul></div>
     <div class="tile"><h3>Gifts</h3><p>Presents are most welcome.</p></div>
     <div class="tile"><h3>Please note</h3><p>Regrettably, no children allowed. Entry is strictly by invitation only.</p></div>
