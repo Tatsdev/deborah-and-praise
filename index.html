@@ -374,7 +374,8 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
 
 <div id="fade" aria-hidden="true"></div>
 <button id="cue" type="button"><small id="cueTop">Up next</small><span id="cueTxt">Times &amp; venue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<button id="music" type="button" aria-pressed="false" aria-label="Play soft music">♪</button>
+<audio id="bgm" src="debwedding.mp3" preload="none" loop></audio>
+<button id="music" type="button" aria-pressed="false" aria-label="Play music">♪</button>
 <div id="toast" role="status"></div>
 
 <script>
@@ -482,15 +483,28 @@ $('edit').onclick=()=>{$('rform').hidden=false;$('dots').hidden=false;$('saved')
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.name)showDone(r)}catch(e){}
 show(0);
 
-/* music: soft music-box arpeggio */
-let ac,on=false,timer;
-const notes=[[523.25,659.25,783.99,987.77],[440,523.25,659.25,783.99],[349.23,440,523.25,659.25],[392,493.88,587.33,783.99]];
-const ping=(f,t)=>{const o=ac.createOscillator(),g=ac.createGain(),o2=ac.createOscillator(),g2=ac.createGain();o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.25;
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+2.4);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+2.5);o2.stop(t+2.5)};
-let bar=0;const play=()=>{const t=ac.currentTime+.05,ch=notes[bar++%4];[0,1,2,3,2,1].forEach((k,i)=>ping(ch[k],t+i*.42));ping(ch[0]/2,t)};
-const music=start=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(start){ac.resume();play();timer=setInterval(play,2520);on=true}else{clearInterval(timer);on=false}
-$('music').setAttribute('aria-pressed',on);$('music').setAttribute('aria-label',on?'Pause music':'Play soft music')}catch(e){}};
+/* music: "Lost In You" by wbmstudio (Pixabay Content License, royalty-free). File: lost-in-you.mp3 next to this page. */
+const bgm=$('bgm');let on=false,ac=null,gain=null,vfade=null;
+const MAXV=.55;
+const fadeTo=(to,ms)=>{
+  if(gain){const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(to,t+ms/1000)}
+  else{clearInterval(vfade);const from=bgm.volume,n=25;let k=0;vfade=setInterval(()=>{k++;try{bgm.volume=Math.max(0,Math.min(1,from+(to-from)*k/n))}catch(e){}if(k>=n)clearInterval(vfade)},ms/n)}
+};
+const syncBtn=()=>{$('music').setAttribute('aria-pressed',on);$('music').setAttribute('aria-label',on?'Pause music':'Play music')};
+const music=start=>{
+  try{
+    if(start){
+      if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(bgm);gain=ac.createGain();gain.gain.value=0;src.connect(gain).connect(ac.destination)}catch(e){ac=null;gain=null}}
+      if(ac&&ac.state==='suspended')ac.resume();
+      if(!gain)bgm.volume=0;
+      const p=bgm.play();if(p&&p.catch)p.catch(()=>{on=false;syncBtn()});
+      fadeTo(MAXV,2500);on=true;
+    }else{fadeTo(0,600);setTimeout(()=>{if(!on)bgm.pause()},650);on=false}
+    syncBtn();
+  }catch(e){}
+};
 $('music').onclick=()=>music(!on);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(on)bgm.pause()}else if(on){const p=bgm.play();if(p&&p.catch)p.catch(()=>{})}});
 
 /* envelope */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
