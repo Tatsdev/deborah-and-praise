@@ -126,10 +126,17 @@ nav .links a:hover,nav .links a.on{color:var(--gold3);border-bottom-color:var(--
 .event p{margin:0;color:var(--soft)}
 .sketch{width:100%;height:auto}
 /* travel */
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:36px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:36px}
 .tile{background:var(--paper);border:1px solid var(--line);padding:26px;border-radius:2px}
 .tile h3{margin:0 0 6px;font-weight:500;font-size:24px}
 .tile p{margin:0 0 12px;color:var(--soft)}
+.tile.dress{grid-column:1/-1}
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 4px;padding:0;list-style:none}
+.palette li{background:#fffdf8;border:1px solid var(--line);padding:8px 8px 6px;text-align:center}
+.palette i{display:block;aspect-ratio:4/3;border-radius:2px}
+.palette span{display:block;font-family:"Pinyon Script",cursive;font-size:26px;line-height:1.5;color:#2a241c}
+.song{margin:10px 0 0;font-size:17px;color:var(--soft)}
+@media(max-width:600px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* rsvp */
 .rsvp{background:linear-gradient(var(--paper),var(--bg))}
 .rbox{max-width:640px;margin:0 auto;text-align:center}
@@ -247,6 +254,7 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
         <a class="btn ghost" id="gcal" href="#">Add to calendar</a>
       </div>
       <p class="replyby" data-rsvp-by hidden>Kindly reply by <b></b></p>
+      <p class="song">Our song: <i>Suited</i> by Shekhinah · <a href="https://open.spotify.com/search/Suited%20Shekhinah">Spotify</a> · <a href="https://www.youtube.com/results?search_query=Shekhinah+Suited">YouTube</a></p>
     </div>
   </div>
 </header>
@@ -267,7 +275,13 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
   <div class="cap">Good to know</div>
   <h2>Before you come</h2>
   <div class="tgrid">
-    <div class="tile"><h3>Dress code</h3><p>Garden formal</p></div>
+    <div class="tile dress"><h3>Dress code</h3><p>Garden formal. Please dress in one of these colours:</p>
+      <ul class="palette" aria-label="Dress code colours">
+        <li><i style="background:#8FA8BC"></i><span>Dusty Blue</span></li>
+        <li><i style="background:#6B1F2E"></i><span>Burgundy</span></li>
+        <li><i style="background:#A8B5A0"></i><span>Sage Green</span></li>
+        <li><i style="background:#6B7250"></i><span>Olive</span></li>
+      </ul></div>
     <div class="tile"><h3>Gifts</h3><p>Presents are most welcome.</p></div>
     <div class="tile"><h3>Please note</h3><p>Regrettably, no children allowed. Entry is strictly by invitation only.</p></div>
   </div>
@@ -277,9 +291,9 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
 <section class="band rsvp" id="rsvp"><div class="rbox">
   <div class="cap">RSVP</div>
   <h2>Will you join us?</h2>
-  <p style="color:var(--soft);margin:0">Your reply goes straight to the couple’s guest list. Questions? WhatsApp <span style="white-space:nowrap">077 108 1366</span>.</p>
+  <p style="color:var(--soft);margin:0">Your reply goes straight to the couple’s guest list. Questions? WhatsApp <a href="https://wa.me/263771081366" style="white-space:nowrap">077 108 1366</a> or <a href="https://wa.me/263774848866" style="white-space:nowrap">077 484 8866</a>.</p>
   <p class="replyby" data-rsvp-by hidden>Kindly reply by <b></b></p>
-  <noscript><p style="margin:24px 0 0"><a class="btn" href="https://wa.me/263771081366?text=Hi%20Deborah%20%26%20Praise%2C%20here%20is%20my%20RSVP%3A%20">Reply on WhatsApp</a></p></noscript>
+  <noscript><p style="margin:24px 0 0"><a class="btn" href="https://wa.me/263771081366?text=Hi%20Deborah%20%26%20Praise%2C%20here%20is%20my%20RSVP%3A%20">Reply on WhatsApp</a></p><p>or WhatsApp <a href="https://wa.me/263774848866" style="white-space:nowrap">077 484 8866</a></p></noscript>
   <div class="steps" id="dots"><i class="on"></i><i></i><i></i></div>
   <form id="rform" novalidate>
     <div class="step on" data-s="0">
@@ -315,7 +329,7 @@ footer small{display:block;margin-top:28px;font-size:14px;color:#a8997f}
 <footer>
   <div class="m gold-text">D&thinsp;P</div>
   <p class="script">Deborah and Praise</p>
-  <p>Saturday 3 April 2027 · Elephant Hills, Victoria Falls<br>RSVP <a href="https://wa.me/263771081366">077 108 1366</a></p>
+  <p>Saturday 3 April 2027 · Elephant Hills, Victoria Falls<br>RSVP <a href="https://wa.me/263771081366" style="white-space:nowrap">077 108 1366</a> or <a href="https://wa.me/263774848866" style="white-space:nowrap">077 484 8866</a></p>
   <a class="btn" href="#rsvp" data-go="rsvp" style="margin-top:12px">Reply now</a>
   <small>With love, and see you at the Falls.</small>
 </footer>
@@ -381,11 +395,11 @@ return s.join('')};
 $('sketch').innerHTML=sketchSVG(640,300);
 
 /* calendar */
-const det='Deborah & Praise wedding. Ceremony 10:00, reception 13:00, Elephant Hills Resort, Victoria Falls. RSVP 077 108 1366.';
+const det='Deborah & Praise wedding. Ceremony 10:00, reception 13:00, Elephant Hills Resort, Victoria Falls. RSVP 077 108 1366 or 077 484 8866.';
 const gurl='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Deborah & Praise · Wedding')+'&dates=20270403T080000Z/20270403T160000Z&ctz=Africa/Harare&location='+encodeURIComponent('Elephant Hills Resort, Victoria Falls, Zimbabwe')+'&details='+encodeURIComponent(det);
 $('gcal').href=gurl;$('gcal2').href=gurl;
 const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Copy not allowed here. Select and copy the text instead.')}};
-$('copyDetails').onclick=()=>copy('Deborah & Praise\nSaturday 3 April 2027\nCeremony 10:00 · Reception 13:00\nElephant Hills Resort, Victoria Falls\nRSVP 077 108 1366','Details copied');
+$('copyDetails').onclick=()=>copy('Deborah & Praise\nSaturday 3 April 2027\nCeremony 10:00 · Reception 13:00\nElephant Hills Resort, Victoria Falls\nRSVP 077 108 1366 or 077 484 8866','Details copied');
 
 /* countdown */
 const T=new Date('2027-04-03T10:00:00+02:00').getTime();
